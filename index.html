@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tomopay — The payment terminal for AI agent tools</title>
+  <style>
+    :root {
+      --bg: #0a0a0b;
+      --surface: #111113;
+      --border: #1e1e22;
+      --accent: #7c6df0;
+      --accent-light: #a897f5;
+      --text: #e8e8ed;
+      --muted: #8a8a96;
+      --code-bg: #16161a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    a { color: var(--accent-light); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      padding: 56px 0 48px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .logo span {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    h1 {
+      font-size: clamp(28px, 5vw, 42px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    .tagline {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 520px;
+    }
+
+    .tagline strong {
+      color: var(--accent-light);
+    }
+
+    .badge-row {
+      display: flex;
+      gap: 12px;
+      margin-top: 28px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+
+    .badge.active {
+      border-color: var(--accent);
+      color: var(--accent-light);
+    }
+
+    /* Sections */
+    section {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type { border-bottom: none; }
+
+    h2 {
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 24px;
+    }
+
+    /* What it is */
+    .what-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .what-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 20px;
+    }
+
+    .what-card .icon {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .what-card p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .what-card strong {
+      display: block;
+      color: var(--text);
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+
+    /* How it works */
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .step {
+      display: flex;
+      gap: 20px;
+      position: relative;
+    }
+
+    .step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: 15px;
+      top: 36px;
+      bottom: -20px;
+      width: 1px;
+      background: var(--border);
+    }
+
+    .step-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--accent);
+      color: var(--accent-light);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: var(--bg);
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-body {
+      padding: 4px 0 36px;
+    }
+
+    .step-body h3 {
+      font-size: 15px;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .step-body p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* Code blocks */
+    .code-block {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 20px 24px;
+      margin: 16px 0;
+      overflow-x: auto;
+    }
+
+    .code-block pre {
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--text);
+      white-space: pre;
+    }
+
+    .code-block .comment { color: #5a5a6a; }
+    .code-block .keyword { color: #c792ea; }
+    .code-block .string { color: #c3e88d; }
+    .code-block .fn { color: #82aaff; }
+    .code-block .import { color: var(--accent-light); }
+
+    .code-label {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    /* CTA row */
+    .cta-row {
+      display: flex;
+      gap: 16px;
+      margin-top: 32px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 5px;
+      font-size: 13px;
+      font-family: inherit;
+      cursor: pointer;
+      letter-spacing: 0.03em;
+      transition: opacity 0.15s;
+    }
+
+    .btn:hover { opacity: 0.85; text-decoration: none; }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--accent-light);
+      border: 1px solid var(--accent);
+    }
+
+    /* Footer */
+    footer {
+      padding: 32px 0;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    footer a { color: var(--muted); }
+    footer a:hover { color: var(--accent-light); }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <header>
+      <div class="logo"><span>tomo</span>pay</div>
+      <h1>The payment terminal<br />for AI agent tools</h1>
+      <p class="tagline">
+        One line wraps any MCP tool with <strong>per-call billing</strong>.
+        Agents pay, servers get paid — zero friction for builders on either side.
+      </p>
+      <div class="badge-row">
+        <span class="badge active">v0.1.1 live</span>
+        <span class="badge">MCP-native</span>
+        <span class="badge">x402 · MPP · Stripe</span>
+        <span class="badge">TypeScript</span>
+      </div>
+    </header>
+
+    <!-- What it is -->
+    <section>
+      <h2>What it is</h2>
+      <div class="what-grid">
+        <div class="what-card">
+          <div class="icon">⚡</div>
+          <strong>Payment gateway</strong>
+          <p>Wrap any MCP tool with <code>withPayments()</code>. Handles challenges, payment verification, and access control automatically.</p>
+        </div>
+        <div class="what-card">
+          <div class="icon">🤖</div>
+          <strong>Agent client SDK</strong>
+          <p>Drop-in SDK for AI agents. Automatically detects payment challenges and settles them — no human required.</p>
+        </div>
+        <div class="what-card">
+          <div class="icon">🔌</div>
+          <strong>Protocol agnostic</strong>
+          <p>Supports x402 (stablecoins), Stripe MPP (early access), and card payments — route by agent type.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section>
+      <h2>How it works</h2>
+      <div class="steps">
+
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h3>Wrap your MCP tool — server side</h3>
+            <p>One function call adds payment enforcement to any existing MCP server. No rewrites required.</p>
+            <div class="code-block">
+<pre><span class="comment">// Before — your existing MCP tool</span>
+server.tool(<span class="string">"search"</span>, schema, handler);
+
+<span class="comment">// After — same tool, now monetized</span>
+<span class="keyword">import</span> { <span class="import">withPayments</span> } <span class="keyword">from</span> <span class="string">"tomopay-gateway"</span>;
+
+<span class="fn">withPayments</span>(server, {
+  tools: { search: { price: <span class="string">"0.001 USDC"</span> } }
+});</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h3>Agent receives a payment challenge</h3>
+            <p>When an agent calls a paid tool, it gets a <code>402 Payment Required</code> response with payment instructions. Standard HTTP — works with any MCP client.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h3>Client SDK settles it automatically</h3>
+            <p>Agents using the Tomopay client SDK resolve challenges without human intervention. Payment verified on-chain or via Stripe, tool call retried — seamless.</p>
+            <div class="code-block">
+<pre><span class="keyword">import</span> { <span class="import">PaymentAwareMCPClient</span> } <span class="keyword">from</span> <span class="string">"tomopay-client"</span>;
+
+<span class="keyword">const</span> client = <span class="keyword">new</span> <span class="fn">PaymentAwareMCPClient</span>({
+  wallet: process.env.<span class="import">WALLET_PRIVATE_KEY</span>
+});
+<span class="comment">// Payments handled transparently from here</span></pre>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Get started -->
+    <section>
+      <h2>Get started</h2>
+
+      <p class="code-label">Install</p>
+      <div class="code-block">
+        <pre><span class="comment"># If you build MCP tools (server-side)</span>
+npm install tomopay-gateway
+
+<span class="comment"># If you build AI agents (client-side)</span>
+npm install tomopay-client</pre>
+      </div>
+
+      <p style="font-size:13px; color: var(--muted); margin-top: 8px;">
+        Note: packages currently published as <code>agentic-mcp-pay</code> / <code>agentic-mcp-pay-client</code> on npm during the rename.
+        Tomopay-branded packages coming shortly.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/tomopay/gateway">Gateway docs →</a>
+        <a class="btn btn-outline" href="https://github.com/tomopay/client">Client SDK →</a>
+        <a class="btn btn-outline" href="https://github.com/tomopay/demo">See demo →</a>
+      </div>
+    </section>
+
+    <footer>
+      <p>
+        <a href="https://github.com/tomopay">github.com/tomopay</a>
+        &nbsp;·&nbsp;
+        <a href="https://tomopay.dev">tomopay.dev</a>
+        &nbsp;·&nbsp;
+        MIT License
+      </p>
+    </footer>
+
+  </div>
+</body>
+</html>
